@@ -1,7 +1,55 @@
 {
-  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"<prompt>\" --repo . [--harness claude|antigravity|codex|cli] [--paths a,b] [--roles r1,r2]\nnode scripts/crew.mts compile <role> --repo . [--paths a,b]\nnode scripts/crew.mts brief <role> \"<prompt>\" --repo .\nnode scripts/crew.mts design \"<prompt>\" --repo . [--mode helms-console|bespoke-hallmark|redesign|audit] [--permission plan|acceptEdits] [--effort high|xhigh] [--budget 2.00]\nnode scripts/crew.mts audit <role> --content \"<text>\" --repo . [--paths a,b]\nnode scripts/crew.mts spi <register|unregister>\nnode scripts/crew.mts mcp": "Show me Crew’s status in this repository.\nRoute my task to the right harness and roles for the selected files.\nCompile the applicable rules for my chosen role and paths.\nPrepare a brief for that role using my task description.\nPlan a dashboard redesign in the selected design mode within my permission and budget limits.\nAudit my draft against the role’s rules for those files.\nHelp me register or remove Crew as an SPI provider.\nStart Crew’s MCP server.",
+  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"<prompt>\" --repo . [--harness claude|antigravity|codex|cli] [--paths a,b] [--roles r1,r2]\nnode scripts/crew.mts compile <role> --repo . [--paths a,b]\nnode scripts/crew.mts brief <role> \"<prompt>\" --repo .\nnode scripts/crew.mts design \"<prompt>\" --repo . [--mode helms-console|bespoke-hallmark|redesign|audit] [--permission plan|acceptEdits] [--effort high|xhigh] [--budget 2.00]\nnode scripts/crew.mts audit <role> --content \"<text>\" --repo . [--paths a,b]\nnode scripts/crew.mts spi <register|unregister>\nnode scripts/crew.mts mcp": {
+    "harnessPrompt": "Show me Crew’s status in this repository.\nRoute my task to the right harness and roles for the selected files.\nCompile the applicable rules for my chosen role and paths.\nPrepare a brief for that role using my task description.\nPlan a dashboard redesign in the selected design mode within my permission and budget limits.\nAudit my draft against the role’s rules for those files.\nHelp me register or remove Crew as an SPI provider.\nStart Crew’s MCP server.",
+    "steps": [
+      {
+        "harnessPrompt": "Show me Crew’s status in this repository.",
+        "command": "node scripts/crew.mts status --repo ."
+      },
+      {
+        "harnessPrompt": "Route my task to the right harness and roles for the selected files.",
+        "command": "node scripts/crew.mts route \"<prompt>\" --repo . [--harness claude|antigravity|codex|cli] [--paths a,b] [--roles r1,r2]"
+      },
+      {
+        "harnessPrompt": "Compile the applicable rules for my chosen role and paths.",
+        "command": "node scripts/crew.mts compile <role> --repo . [--paths a,b]"
+      },
+      {
+        "harnessPrompt": "Prepare a brief for that role using my task description.",
+        "command": "node scripts/crew.mts brief <role> \"<prompt>\" --repo ."
+      },
+      {
+        "harnessPrompt": "Plan a dashboard redesign in the selected design mode within my permission and budget limits.",
+        "command": "node scripts/crew.mts design \"<prompt>\" --repo . [--mode helms-console|bespoke-hallmark|redesign|audit] [--permission plan|acceptEdits] [--effort high|xhigh] [--budget 2.00]"
+      },
+      {
+        "harnessPrompt": "Audit my draft against the role’s rules for those files.",
+        "command": "node scripts/crew.mts audit <role> --content \"<text>\" --repo . [--paths a,b]"
+      },
+      {
+        "harnessPrompt": "Help me register or remove Crew as an SPI provider.",
+        "command": "node scripts/crew.mts spi <register|unregister>"
+      },
+      {
+        "harnessPrompt": "Start Crew’s MCP server.",
+        "command": "node scripts/crew.mts mcp"
+      }
+    ]
+  },
   "claude plugin marketplace add ryanhelms/marketplace\nclaude plugin install crew@ryanhelms": "Add ryanhelms/marketplace to Claude Code and install Crew from that catalog.",
-  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo .": "Check Crew’s status here, then route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
+  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo .": {
+    "harnessPrompt": "Check Crew’s status here, then route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
+    "steps": [
+      {
+        "harnessPrompt": "Check Crew’s status in this repository.",
+        "command": "node scripts/crew.mts status --repo ."
+      },
+      {
+        "harnessPrompt": "Ask Crew to route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
+        "command": "node scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo ."
+      }
+    ]
+  },
   "npm --prefix site run sync:deps -- --dry-run": "Preview the site dependency updates without writing files.",
   "crew_route": {
     "harnessPrompt": "Choose the roles and order of work for a dashboard redesign in this repository.",
