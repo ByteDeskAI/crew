@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (2026-12-12)
+
+- Correct the security auditor's deployment guidance for GitHub Actions secrets, repository overrides and native package access.
+
 ## 0.2.2 (2026-12-12)
 
 - Recognize the Helms AI design packages in workspace prompts while keeping existing personal-scope installations working.

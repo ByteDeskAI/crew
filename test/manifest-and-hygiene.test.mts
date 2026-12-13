@@ -53,6 +53,15 @@ describe('Crew manifests, vendor boundary, skills, and repository hygiene', () =
     assert.equal(versions.size, 1, `Manifest versions disagree: ${[...versions].join(', ')}`);
   });
 
+  it('audits native site access and separates deployment from package reads', () => {
+    const guide = fs.readFileSync(path.join(REPO_ROOT, 'skills/crew-security-auditor/SKILL.md'), 'utf8');
+    assert.match(guide, /selected organization access/);
+    assert.match(guide, /repository secrets for private or personal sites/);
+    assert.match(guide, /CLOUDFLARE_API_TOKEN.*CLOUDFLARE_ACCOUNT_ID.*Wrangler step/);
+    assert.match(guide, /github\.token.*packages: read.*Dependabot/);
+    assert.doesNotMatch(guide, /deploy(?:ment)?[- ]vault|provision-repo\.yml|PACKAGES_READ_TOKEN/i);
+  });
+
   it('ships zero runtime dependencies in root package.json and excludes dev folders from vendor.json', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as Record<string, unknown>;
     assert.equal(pkg['dependencies'], undefined);
