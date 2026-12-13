@@ -1,0 +1,109 @@
+{
+  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"<prompt>\" --repo . [--harness claude|antigravity|codex|cli] [--paths a,b] [--roles r1,r2]\nnode scripts/crew.mts compile <role> --repo . [--paths a,b]\nnode scripts/crew.mts brief <role> \"<prompt>\" --repo .\nnode scripts/crew.mts design \"<prompt>\" --repo . [--mode helms-console|bespoke-hallmark|redesign|audit] [--permission plan|acceptEdits] [--effort high|xhigh] [--budget 2.00]\nnode scripts/crew.mts audit <role> --content \"<text>\" --repo . [--paths a,b]\nnode scripts/crew.mts spi <register|unregister>\nnode scripts/crew.mts mcp": {
+    "harnessPrompt": "Show me Crew’s status in this repository.\nRoute my task to the right harness and roles for the selected files.\nCompile the applicable rules for my chosen role and paths.\nPrepare a brief for that role using my task description.\nPlan a dashboard redesign in the selected design mode within my permission and budget limits.\nAudit my draft against the role’s rules for those files.\nHelp me register or remove Crew as an SPI provider.\nStart Crew’s MCP server.",
+    "steps": [
+      {
+        "harnessPrompt": "Show me Crew’s status in this repository.",
+        "command": "node scripts/crew.mts status --repo ."
+      },
+      {
+        "harnessPrompt": "Route my task to the right harness and roles for the selected files.",
+        "command": "node scripts/crew.mts route \"<prompt>\" --repo . [--harness claude|antigravity|codex|cli] [--paths a,b] [--roles r1,r2]"
+      },
+      {
+        "harnessPrompt": "Compile the applicable rules for my chosen role and paths.",
+        "command": "node scripts/crew.mts compile <role> --repo . [--paths a,b]"
+      },
+      {
+        "harnessPrompt": "Prepare a brief for that role using my task description.",
+        "command": "node scripts/crew.mts brief <role> \"<prompt>\" --repo ."
+      },
+      {
+        "harnessPrompt": "Plan a dashboard redesign in the selected design mode within my permission and budget limits.",
+        "command": "node scripts/crew.mts design \"<prompt>\" --repo . [--mode helms-console|bespoke-hallmark|redesign|audit] [--permission plan|acceptEdits] [--effort high|xhigh] [--budget 2.00]"
+      },
+      {
+        "harnessPrompt": "Audit my draft against the role’s rules for those files.",
+        "command": "node scripts/crew.mts audit <role> --content \"<text>\" --repo . [--paths a,b]"
+      },
+      {
+        "harnessPrompt": "Help me register or remove Crew as an SPI provider.",
+        "command": "node scripts/crew.mts spi <register|unregister>"
+      },
+      {
+        "harnessPrompt": "Start Crew’s MCP server.",
+        "command": "node scripts/crew.mts mcp"
+      }
+    ]
+  },
+  "claude plugin marketplace add ryanhelms/marketplace\nclaude plugin install crew@ryanhelms": "Add ryanhelms/marketplace to Claude Code and install Crew from that catalog.",
+  "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo .": {
+    "harnessPrompt": "Check Crew’s status here, then route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
+    "steps": [
+      {
+        "harnessPrompt": "Check Crew’s status in this repository.",
+        "command": "node scripts/crew.mts status --repo ."
+      },
+      {
+        "harnessPrompt": "Ask Crew to route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
+        "command": "node scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo ."
+      }
+    ]
+  },
+  "npm --prefix site run sync:deps -- --dry-run": "Preview the site dependency updates without writing files.",
+  "crew_route": {
+    "harnessPrompt": "Choose the roles and order of work for a dashboard redesign in this repository.",
+    "command": "node scripts/crew.mts route \"Redesign the dashboard\" --harness cli --repo .",
+    "mcp": "{\"name\":\"crew_route\",\"arguments\":{\"prompt\":\"Redesign the dashboard\",\"harness\":\"cli\"}}"
+  },
+  "crew_compile_rules": {
+    "harnessPrompt": "Compile the rules that apply to the architect role in this checkout.",
+    "command": "node scripts/crew.mts compile architect --repo .",
+    "mcp": "{\"name\":\"crew_compile_rules\",\"arguments\":{\"role\":\"architect\"}}"
+  },
+  "crew_brief": {
+    "harnessPrompt": "Prepare a brief for the coder to add filters to the dashboard.",
+    "command": "node scripts/crew.mts brief coder \"Add dashboard filters\" --repo .",
+    "mcp": "{\"name\":\"crew_brief\",\"arguments\":{\"role\":\"coder\",\"prompt\":\"Add dashboard filters\"}}"
+  },
+  "crew_delegate_designer": {
+    "harnessPrompt": "Ask the designer for a read-only plan to redesign the dashboard. Limit the budget to two dollars.",
+    "command": "node scripts/crew.mts design \"Redesign the dashboard\" --mode redesign --permission plan --budget 2.00 --repo .",
+    "mcp": "{\"name\":\"crew_delegate_designer\",\"arguments\":{\"prompt\":\"Redesign the dashboard\",\"mode\":\"redesign\",\"permission_mode\":\"plan\",\"max_budget_usd\":2}}"
+  },
+  "crew_audit_handoff": {
+    "harnessPrompt": "Check the coder’s handoff “Added dashboard filters.” against the rules for this repository.",
+    "command": "node scripts/crew.mts audit coder --content \"Added dashboard filters.\" --repo .",
+    "mcp": "{\"name\":\"crew_audit_handoff\",\"arguments\":{\"role\":\"coder\",\"content\":\"Added dashboard filters.\"}}"
+  },
+  "crew_status": {
+    "harnessPrompt": "Show workspace markers, Rulebook hubs, Crew roles and designer readiness for this checkout.",
+    "command": "node scripts/crew.mts status --repo .",
+    "mcp": "{\"name\":\"crew_status\",\"arguments\":{}}"
+  },
+  "claude -p --model opus": "Run my prompt in a noninteractive Claude Opus session.",
+  "/hooks": "Show the hooks configured for this Claude Code session.",
+  "/hallmark": "Use Hallmark to review this interface.",
+  "/plugins": "Open the plugin picker in my harness.",
+  "claude plugin test": "Run the Claude Code plugin tests.",
+  "claude plugin validate --strict": "Check the Claude Code plugin against all strict validation rules.",
+  "claude plugin validate --strict .": "Strictly validate the Claude Code plugin in the current directory.",
+  "crew_audit_handoff(role: \"coder\", ...)": "Check the coder handoff against the rules for its touched files.",
+  "crew_audit_handoff(role: \"designer\", ...)": "Check the designer handoff against the rules for its touched files.",
+  "crew_audit_handoff(role: \"planner\", content, touched_paths)": "Check the planner handoff against the rules for its touched files.",
+  "crew_audit_handoff(role: \"reviewer\", content: diffSummary, touched_paths)": "Check the reviewer handoff against the rules for its touched files.",
+  "crew_audit_handoff(role: \"security-auditor\", content, touched_paths)": "Check the security-auditor handoff against the rules for its touched files.",
+  "crew_brief(role: \"architect\", prompt, repo_dir)": "Write a brief for the architect role based on my task and the requested repository scope.",
+  "crew_brief(role: \"coder\", prompt, repo_dir, touched_paths)": "Write a brief for the coder role based on my task and the requested repository scope.",
+  "crew_brief(role: \"docs-steward\", prompt, repo_dir, touched_paths)": "Write a brief for the docs-steward role based on my task and the requested repository scope.",
+  "crew_brief(role: \"planner\", prompt, repo_dir)": "Write a brief for the planner role based on my task and the requested repository scope.",
+  "crew_brief(role: \"reviewer\", prompt, repo_dir, touched_paths)": "Write a brief for the reviewer role based on my task and the requested repository scope.",
+  "crew_brief(role: \"security-auditor\", prompt, repo_dir, touched_paths)": "Write a brief for the security-auditor role based on my task and the requested repository scope.",
+  "node --test": "Run the Node test suite.",
+  "npm run check:rules": "Check that the generated rules match their canonical sources.",
+  "npm run site:test": "Run the website verification suite.",
+  "npm run typecheck": "Check this project’s TypeScript types and show me any errors.",
+  "npm run validate:deploy": "Validate the deployment settings and documentation locally.",
+  "npm test": "Run this project’s test suite and summarize the failures.",
+  "node scripts/crew.mts": "Show the available Crew commands and their arguments."
+}

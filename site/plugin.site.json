@@ -13,18 +13,21 @@
     {
       "id": "claude",
       "label": "Claude Code",
+      "harnessPrompt": "Install Crew in Claude Code from ryanhelms/marketplace.",
       "command": "/plugin install crew --marketplace ryanhelms/marketplace",
       "note": "Restart Claude Code after install to activate UserPromptSubmit hook and MCP server."
     },
     {
       "id": "codex",
       "label": "OpenAI Codex",
+      "harnessPrompt": "Add the ryanhelms plugin marketplace from GitHub to Codex.",
       "command": "codex plugin marketplace add https://github.com/ryanhelms/marketplace",
       "note": "Enable crew@ryanhelms in /plugins."
     },
     {
       "id": "antigravity",
       "label": "Google Antigravity",
+      "harnessPrompt": "Copy Crew from the marketplace checkout to ~/.gemini/config/plugins/crew.",
       "command": "cp -R plugins/crew ~/.gemini/config/plugins/crew",
       "note": "Ships native Antigravity plugin, MCP, and PreInvocation hook manifests."
     }
@@ -79,14 +82,17 @@
   "quickstart": [
     {
       "title": "Inspect workspace signals, discovered rulebook hubs, and Claude Opus designer readiness",
+      "harnessPrompt": "Use Crew to inspect this workspace. Show me the rule hubs you found and whether the Claude Opus designer is ready.",
       "command": "node scripts/crew.mts status --repo ."
     },
     {
       "title": "Route a task dynamically into a sequential/parallel RoleRoutingSlip",
+      "harnessPrompt": "Ask Crew to plan an Atomic Design dashboard widget with strict TypeScript tests. Show which roles can work in parallel.",
       "command": "node scripts/crew.mts route \"Design an Atomic Design dashboard widget and wire strict TypeScript tests\" --repo ."
     },
     {
       "title": "Compile conflict-free hub and role rules for a target role",
+      "harnessPrompt": "Compile Crew’s rules for the architect role in this repository and flag any conflicts.",
       "command": "node scripts/crew.mts compile architect --repo ."
     }
   ],
