@@ -33,7 +33,7 @@ function Site(): ReactElement {
 
   return (
     <>
-      <ProductIdentity slug="crew" description="Choose a role and see which agent takes it on." />
+      <ProductIdentity tag={__PLUGIN_META__.tag} />
       <link rel="license" href={geist} title="Geist" />
       <link rel="license" href={geistMono} title="Geist Mono" />
       <link rel="license" href={spaceGrotesk} title="Space Grotesk" />
