@@ -1,19 +1,19 @@
 {
   "name": "crew",
   "version": "0.2.6",
-  "description": "Context-driven multi-harness Role Skills engine for Google Antigravity, Claude Code, and OpenAI Codex with dynamic GoF/EIP routing, centralized rulebook-hub compilation, prompt hooks, and guarded Claude Opus designer delegation.",
+  "description": "ByteDeskAI · Crew — Give each agent a role suited to the task at hand.",
   "author": {
     "name": "ryanhelms",
     "url": "https://github.com/Helms-AI/crew"
   },
-  "repository": "https://github.com/Helms-AI/crew",
+  "repository": "https://github.com/ByteDeskAI/crew",
   "license": "MIT",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Crew",
-    "shortDescription": "Context-driven Role Skills engine with hub rule compilation & Opus design",
-    "developerName": "ryanhelms",
+    "displayName": "ByteDeskAI · Crew",
+    "shortDescription": "Give each agent a role suited to the task at hand.",
+    "developerName": "ByteDeskAI",
     "defaultPrompt": [
       "Route this task to the right Crew roles and compile applicable hub rules",
       "Plan a new feature with GoF, EIP, strict TypeScript, and OKF 0.2 docs parity",
